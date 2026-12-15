@@ -26,13 +26,22 @@ trap cleanup EXIT
 check_environment() {
     [ "$(id -u)" -eq 0 ] || die "Run as root."
     [ -f /etc/openwrt_release ] || die "This is not OpenWrt."
+}
 
-    if [ -z "$DISK" ]; then
-        for candidate in /dev/sd?; do
-            [ -b "$candidate" ] && DISK="$candidate" && break
-        done
-    fi
-    [ -n "$DISK" ] && [ -b "$DISK" ] || die "No USB disk found. Plug one in."
+find_disk() {
+    # USB drivers are installed first, so wait for the disk to show up
+    n=0
+    while :; do
+        if [ -z "$DISK" ]; then
+            for candidate in /dev/sd?; do
+                [ -b "$candidate" ] && DISK="$candidate" && break
+            done
+        fi
+        [ -n "$DISK" ] && [ -b "$DISK" ] && break
+        n=$((n + 1))
+        [ "$n" -le 20 ] || die "No USB disk found. Plug one in."
+        sleep 1
+    done
 
     if grep -E "^${DISK}[p0-9]* /overlay " /proc/mounts >/dev/null; then
         die "Extroot is already active on $DISK."
@@ -109,6 +118,7 @@ migrate_overlay() {
 main() {
     check_environment
     install_packages
+    find_disk
     release_disk
     make_partition
     write_fstab
