@@ -4,7 +4,7 @@
 
 Expands OpenWrt storage using a USB drive (extroot). Fully automatic.
 
-> ⚠️ The USB drive is **erased without asking**, and the router **reboots** at the end.
+> ⚠️ The USB drive is **formatted without asking**, and the router **reboots** at the end.
 
 ## Use
 
@@ -32,7 +32,7 @@ Copyright (C) 2026 Armin KarimZadeh
 
 افزایش فضای ذخیره‌سازی OpenWrt با فلش USB (extroot). کاملاً خودکار.
 
-> ⚠️ فلش **بدون هیچ سؤالی پاک می‌شه** و روتر در پایان **ریبوت** می‌شه.
+> ⚠️ فلش **بدون هیچ سؤالی فرمت می‌شه** و روتر در پایان **ریبوت** می‌شه.
 
 ## استفاده
 
