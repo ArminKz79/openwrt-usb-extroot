@@ -47,7 +47,6 @@ When the router comes back, check **Status > Overview > Disk space** in LuCI, or
 
 Copyright (C) 2026 Armin KarimZadeh
 
-Use at your own risk.
 
 ---
 
@@ -104,6 +103,5 @@ wget -O usb-extroot.sh https://raw.githubusercontent.com/ArminKz79/openwrt-usb-e
 
 Copyright (C) 2026 Armin KarimZadeh
 
-استفاده با مسئولیت خودته.
 
 </div>
